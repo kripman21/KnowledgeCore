@@ -1,6 +1,6 @@
 # 🎓 KnowledgeCore — Sistema Integral de Gestión Académica & Bóveda de Conocimiento
 
-**KnowledgeCore** es un sistema web integral diseñado para la gestión de trayectoria universitaria, programas de certificación técnica y talleres de alta especialización. Combina un diseño de alta densidad de información con una arquitectura en capas desacopladas, cero datos falsos, persistencia relacional local y control amigable para agentes de inteligencia artificial.
+**KnowledgeCore** es un sistema web integral diseñado para la administración y seguimiento de programas formativos, cursos técnicos y talleres prácticos. Combina un diseño de alta densidad de información con una arquitectura en capas desacopladas, cero datos falsos y persistencia relacional local.
 
 ---
 
@@ -10,7 +10,7 @@
 3. [Estructura del Proyecto (Monorepo)](#-estructura-del-proyecto-monorepo)
 4. [Flujo de Funcionamiento del Sistema](#-flujo-de-funcionamiento-del-sistema)
    - [4.1 Hub Central Multifuente & Estadísticas](#41-hub-central-multifuente--estadísticas)
-   - [4.2 Dashboard de la Carrera Universitaria](#42-dashboard-de-la-carrera-universitaria)
+   - [4.2 Dashboard de la Carrera](#42-dashboard-de-la-carrera)
    - [4.3 Dashboard Modular de la Materia / Curso / Taller](#43-dashboard-modular-de-la-materia--curso--taller)
    - [4.4 Drawer Lateral de Recursos & Clases](#44-drawer-lateral-de-recursos--clases)
    - [4.5 Modo Zen de Notas & Flashcards Active Recall](#45-modo-zen-de-notas--flashcards-active-recall)
@@ -27,12 +27,12 @@
 
 ## 🌟 Características Principales
 
-- **Gestión Multifuente Unificada:** Centraliza carreras universitarias formales (con créditos UC y semestres), cursos técnicos (con horas estimadas y certificados) y talleres prácticos intensivos en un solo panel de control.
-- **Malla Curricular Oficial Completa:** Carga e integra las **39 materias de la carrera de Ingeniería en Desarrollo de Software (ING-DS)**, distribuidas a lo largo de sus 10 cuatrimestres con sus respectivos códigos institucionales, profesores y cargas de créditos.
+- **Gestión Multifuente Unificada:** Centraliza programas formativos formales (con créditos académicos y semestres), cursos técnicos (con horas estimadas y certificados) y talleres prácticos en un solo panel de control.
+- **Malla Curricular Oficial Completa:** Integra las **39 asignaturas de la carrera de Ingeniería en Desarrollo de Software**, distribuidas a lo largo de 10 periodos académicos con sus respectivos códigos institucionales, profesores y cargas de créditos.
 - **Visualización Dual (Tabla Notion-Style y Galería de Tarjetas):** Permite explorar asignaturas en modo tabla estructurada o en modo galería visual con avance de clases, estados y calificaciones.
 - **Calendario Mensual Interactivo & Entregas Críticas:** Cuadrícula de 7 columnas que consolida horas de estudio reales por día y entregables clasificados cromáticamente (Proyectos en `#70dba4`, Exámenes en `#ffb4ab`, Tareas en `#87ceff`).
 - **Modo Zen de Notas de Estudio:** Entorno minimalista y libre de distracciones con barra de herramientas Markdown, conteo de palabras en tiempo real, tiempo de lectura y guardado asíncrono.
-- **Sistema de Flashcards (Active Recall) & Espacio de Estudio:** Sección de navegación dedicada (`Estudio (Flashcards)`) con mazos jerarquizados por Asignaturas universitarias y mazos directos independientes para Cursos y Talleres. Modal interactivo de tarjetas giratorias (*Flip Card*) con sistema Leitner de 3 niveles de maestría y persistencia en SQLite.
+- **Sistema de Flashcards (Active Recall) & Espacio de Estudio:** Sección de navegación dedicada (`Estudio (Flashcards)`) con mazos jerarquizados por asignaturas y mazos directos independientes para cursos y talleres. Modal interactivo de tarjetas giratorias (*Flip Card*) con sistema Leitner de 3 niveles de maestría y persistencia en SQLite.
 - **Gestor de Recursos Didácticos:** Organización y descarga directa de documentos PDF, paquetes ZIP con código fuente y enlaces web vinculados a cada clase, con carga independiente y sin datos falsos.
 - **Administración Integral sin Stubs (CRUD Completo):** Creación, edición y eliminación en caliente de fuentes, materias, clases, recursos didácticos y entregables con validación de reglas de negocio y borrado en cascada.
 
@@ -116,15 +116,15 @@ Es la pantalla de inicio principal (`currentView: 'hub'`).
   - **Racha de Estudio (Streak):** Indicador visual con llama que premia la constancia diaria consecutiva (ej. `12 días seguidos`).
   - **Programas Activos:** Conteo en tiempo real de fuentes activas (Grado, Cursos y Talleres).
 - **Tabla de Fuentes de Aprendizaje:**
-  - Filtros por categoría: `Todos`, `Carrera / Grado`, `Cursos Cloud`, `Talleres IA`.
-  - Muestra columnas de tipo con badges semánticos, nombre, entidad proveedora, carga horaria o créditos UC, barra de progreso y estado.
-  - Al hacer clic en la **Carrera Universitaria**, navega al Dashboard de la Carrera.
-  - Al hacer clic en un **Curso** (*p. ej. Terraform en AWS*) o en un **Taller** (*p. ej. Servidores MCP y Multi-Agentes*), abre inmediatamente su propio dashboard con temario, sesiones, drawer lateral y notas.
+  - Filtros por categoría: `Todos`, `Grado / Carrera`, `Cursos Cloud`, `Talleres Prácticos`.
+  - Muestra columnas de tipo con badges semánticos, nombre, entidad proveedora, carga horaria o créditos, barra de progreso y estado.
+  - Al hacer clic en la **Carrera Principal**, navega al Dashboard de la Carrera.
+  - Al hacer clic en un **Curso** (*p. ej. Infraestructura con Terraform*) o en un **Taller** (*p. ej. Protocolo MCP y Servicios Desacoplados*), abre inmediatamente su propio dashboard con temario, sesiones, drawer lateral y notas.
 - **Calendario Multifuente & Próximas Entregas:** Consolida las entregas y horas de estudio de todas las fuentes registradas.
 
 ---
 
-### 4.2 Dashboard de la Carrera Universitaria
+### 4.2 Dashboard de la Carrera
 Se accede desde el Hub Central o la barra de navegación lateral (`currentView: 'carrera-dashboard'`).
 - **Encabezado Académico:** Muestra el grado (`Ingeniería en Desarrollo de Software`), código oficial (`ING-DS`), promedio general acumulado sobre 10 puntos (`GPA: 9.48 / 10`), periodo en curso (`Cuatrimestre II`) y créditos acumulados vs pendientes.
 - **Selector Rápido de Cuatrimestres:** Permite filtrar instantáneamente entre los periodos actuales (`C2`, `C1`, `C3`) o abrir el modal de consulta con las 39 materias completas organizadas del Cuatrimestre 1 al 10.
@@ -177,8 +177,8 @@ Pantalla completa dedicada a la escritura y retención (`currentView: 'zen-edito
 ### 4.6 Espacio de Estudio y Mazos de Flashcards (Active Recall Leitner)
 Se accede desde la barra de navegación lateral fija (`currentView: 'estudio'`), inmediatamente debajo de *Calendario Unificado*.
 - **Agrupación Inteligente por Categoría:**
-  - **Carrera Universitaria:** Agrupa las asignaturas formales de la carrera (*Ingeniería en Desarrollo de Software*), organizadas por cuatrimestre y con métricas de retención acumuladas.
-  - **Cursos y Talleres (Tratados como Mazos Independientes):** Se muestran directamente al nivel de materia, sin categorías anidadas innecesarias. Un curso (*p. ej. "Arquitectura Cloud & DevOps con AWS"*) o taller (*p. ej. "Taller Intensivo de Creación de Agentes de IA & MCP"*) es en sí mismo un mazo autónomo de estudio.
+  - **Carrera / Grado:** Agrupa las asignaturas formales de la carrera (*Ingeniería en Desarrollo de Software*), organizadas por periodos y con métricas de retención acumuladas.
+  - **Cursos y Talleres (Tratados como Mazos Independientes):** Se muestran directamente al nivel de asignatura, sin categorías anidadas innecesarias. Un curso (*p. ej. "Arquitectura Cloud & DevOps"*) o taller (*p. ej. "Taller de Microservicios & Protocolo MCP"*) es en sí mismo un mazo autónomo de estudio.
 - **Métricas y Estado de Dominio del Mazo:**
   - Conteo y desglose en tiempo real: ⚪ Nuevas, 🔵 En Proceso / Repaso y 🟢 Dominadas.
   - Barra de progreso de retención visual con cálculo porcentual.
@@ -214,7 +214,7 @@ Se accede desde la barra de navegación lateral fija (`currentView: 'calendario'
 ---
 
 ### 4.8 Calendario Mensual en el Dashboard de la Carrera & Hub
-Adicionalmente a la pantalla dedicada de Calendario Unificado, tanto el Hub Central como el Dashboard de la Carrera Universitaria cuentan con un calendario integrado de entregables con columna lateral de **Próximos Críticos** (conteo de días restantes `en 3 días`, `en 7 días`, etc.) y botón contextual de agendamiento.
+Adicionalmente a la pantalla dedicada de Calendario Unificado, tanto el Hub Central como el Dashboard de la Carrera cuentan con un calendario integrado de entregables con columna lateral de **Próximos Críticos** (conteo de días restantes `en 3 días`, `en 7 días`, etc.) y botón contextual de agendamiento.
 
 ---
 
@@ -379,4 +379,4 @@ pnpm test
 
 ---
 
-**KnowledgeCore** • Desarrollado por **Chris (`@cristianchipman`)** en colaboración con **AMI** & **Forge**.
+**KnowledgeCore** • Sistema Integral de Gestión Académica & Bóveda de Conocimiento.

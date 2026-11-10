@@ -1,0 +1,100 @@
+# =========================================================================
+# 🚫 KNOWLEDGECORE MASTER .GITIGNORE (Security, Builds & Environments)
+# =========================================================================
+
+# 1. Dependencias y Monorepo Package Managers
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 2. Compilación, Empaquetado y Artefactos de Distribución
+dist/
+build/
+out/
+.turbo/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# 3. Bases de Datos Locales, Snapshots SQLite y Archivos WAL
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+knowledgecore.db
+knowledgecore.db-journal
+knowledgecore.db-wal
+knowledgecore.db-shm
+test.db
+test.db-journal
+test.db-wal
+test.db-shm
+
+# 4. Variables de Entorno, Secretos y Credenciales Privadas
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.crt
+credentials.json
+token.json
+
+# 5. Pruebas Automatizadas, Reportes de Cobertura y Evidencias E2E
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+*.png
+playwright-*.png
+
+# 6. Logs y Procesos del Sistema Operativo
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# 7. Editores, IDEs y Metadatos de Sistema
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# 8. Archivos Temporales de Vite y Bundlers
+.vite/
+.parcel-cache/
+.cache/
+
+# 9. Temporales y Scripts de Scratch
+/scratch/
+*.tmp
+*.temp
+
+# 10. Agentes IA, Bóveda Local y Prototipos Visuales de Diseño
+.agents/
+prototipo/
+docs/
+*.docx
+*.pdf
+malla_curricular_carrera_ING-DS.json

@@ -1,0 +1,25 @@
+{
+  "name": "knowledgecore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic Dashboard & Knowledge Vault - KnowledgeCore",
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "db:generate": "pnpm --filter @knowledgecore/db generate",
+    "db:migrate": "pnpm --filter @knowledgecore/db migrate",
+    "db:seed": "pnpm --filter @knowledgecore/db seed",
+    "db:test": "pnpm --filter @knowledgecore/db test",
+    "core:test": "pnpm --filter @knowledgecore/core test",
+    "api:test": "pnpm --filter @knowledgecore/api test",
+    "api:start": "pnpm --filter @knowledgecore/api start",
+    "api:dev": "pnpm --filter @knowledgecore/api dev",
+    "web:dev": "pnpm --filter @knowledgecore/web dev",
+    "web:build": "pnpm --filter @knowledgecore/web build",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "verify": "pnpm db:test && pnpm core:test && pnpm api:test && pnpm web:build"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}
